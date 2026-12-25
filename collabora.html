@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collabora · Giovanni Vici</title>
+  <meta name="description" content="Contatta Giovanni Vici per servizi fotografici, eventi aeronautici e licenze d'uso delle immagini.">
+  <meta name="theme-color" content="#070808">
+  <meta property="og:title" content="Collabora · Giovanni Vici">
+  <meta property="og:description" content="Contatta Giovanni Vici per servizi fotografici, eventi aeronautici e licenze d'uso delle immagini.">
+  <meta property="og:image" content="assets/img/full/elicottero-montagna.webp">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="collabora">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Collaborazione</p>
+        <h1>Collabora con me</h1>
+        <p>Raccontami la tua idea: ti rispondo personalmente, di solito entro due giorni lavorativi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <h2>Come posso aiutarti</h2>
+          <p>Lavoro con organizzatori di eventi, operatori di volo, riviste e privati.</p>
+          <ul class="contact-list">
+            <li><span class="num">01</span><div><strong>Servizi fotografici</strong><span>Shooting dedicati a elicotteri, aerei e equipaggi.</span></div></li>
+            <li><span class="num">02</span><div><strong>Eventi e air show</strong><span>Copertura fotografica completa, a terra e in volo.</span></div></li>
+            <li><span class="num">03</span><div><strong>Licenze immagini</strong><span>Utilizzo delle foto per stampa, web e pubblicità.</span></div></li>
+          </ul>
+          <p class="direct">Preferisci scrivere direttamente? <a id="direct-mail" href="#"></a></p>
+        </div>
+
+        <div class="form-card reveal" style="--d:120ms">
+          <form id="contact-form" novalidate>
+            <p class="form-step">Di cosa hai bisogno?</p>
+            <div class="choices" role="group" aria-label="Tipo di collaborazione">
+              <button type="button" class="choice" data-value="Servizio fotografico" aria-pressed="false">Servizio fotografico</button>
+              <button type="button" class="choice" data-value="Evento / air show" aria-pressed="false">Evento / air show</button>
+              <button type="button" class="choice" data-value="Licenza immagini" aria-pressed="false">Licenza immagini</button>
+              <button type="button" class="choice" data-value="Altro" aria-pressed="false">Altro</button>
+            </div>
+            <input type="hidden" name="tipo">
+
+            <div class="fields">
+              <div class="field">
+                <label for="f-nome">Nome e cognome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Mario Rossi">
+                <span class="error">Inserisci nome e cognome.</span>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="mario@esempio.it">
+                <span class="error">Inserisci un indirizzo email valido.</span>
+              </div>
+              <div class="field full">
+                <label for="f-msg">Messaggio</label>
+                <span class="counter" id="msg-count"></span>
+                <textarea id="f-msg" name="messaggio" rows="6" maxlength="1500" required placeholder="Raccontami il tuo progetto…"></textarea>
+                <span class="error">Scrivi un messaggio.</span>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <small>Inviando il messaggio accetti che i tuoi dati vengano usati solo per risponderti.</small>
+              <button type="submit" class="btn btn-primary">Invia <span class="arrow">&rarr;</span><span class="spinner" aria-hidden="true"></span></button>
+            </div>
+          </form>
+
+          <div class="form-success" aria-live="polite">
+            <svg class="success-icon" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><path d="M23 37l9 9 17-19"/></svg>
+            <h3>Grazie, <span id="form-success-name"></span>!</h3>
+            <p>Il tuo messaggio è stato inviato. Ti risponderò al più presto all'indirizzo che mi hai lasciato.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="form-again">Invia un altro messaggio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
