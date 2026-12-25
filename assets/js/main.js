@@ -87,7 +87,7 @@
   document.body.appendChild(footer);
 
   /* ---------- Lightbox ---------- */
-  var lb, lbImg, lbCap, lbList = [], lbIndex = 0, zoomed = false;
+  var lb, lbImg, lbCap, lbStrip, lbList = [], lbIndex = 0, zoomed = false;
 
   function buildLightbox() {
     lb = el("div", { class: "lightbox", role: "dialog", "aria-modal": "true", "aria-label": "Visualizzatore foto", hidden: "" });
@@ -96,10 +96,17 @@
       '<button class="lb-btn lb-prev" aria-label="Foto precedente">&#8249;</button>' +
       '<button class="lb-btn lb-next" aria-label="Foto successiva">&#8250;</button>' +
       '<figure class="lb-stage"><img alt=""><figcaption></figcaption></figure>' +
+      '<div class="lb-strip" role="group" aria-label="Tutte le foto"></div>' +
+      '<div class="lb-shutter" aria-hidden="true"></div>' +
       '<p class="lb-hint">Clic sulla foto per ingrandire &middot; frecce per scorrere &middot; Esc per chiudere</p>';
     document.body.appendChild(lb);
     lbImg = lb.querySelector("img");
     lbCap = lb.querySelector("figcaption");
+    lbStrip = lb.querySelector(".lb-strip");
+    lbStrip.addEventListener("click", function (e) {
+      var f = e.target.closest(".lb-frame");
+      if (f) show(+f.getAttribute("data-i"));
+    });
 
     lb.querySelector(".lb-close").addEventListener("click", closeLb);
     lb.querySelector(".lb-prev").addEventListener("click", function () { step(-1); });
@@ -121,7 +128,7 @@
     });
 
     var x0 = null;
-    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchstart", function (e) { x0 = e.target.closest(".lb-strip") ? null : e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", function (e) {
       if (x0 === null || zoomed) return;
       var dx = e.changedTouches[0].clientX - x0;
@@ -146,14 +153,38 @@
     lbImg.src = full(f.file);
     lbImg.alt = f.titolo;
     lbCap.innerHTML = "<strong>" + esc(f.titolo) + "</strong><span>" + esc(catName(f.categoria)) + " &middot; " + (lbIndex + 1) + " / " + lbList.length + " &middot; &copy; " + esc(S.nome) + "</span>";
+
+    // Striscia di pellicola: evidenzia il fotogramma aperto e lo porta al centro
+    var frames = lbStrip.querySelectorAll(".lb-frame");
+    frames.forEach(function (b, n) {
+      var on = n === lbIndex;
+      b.classList.toggle("is-current", on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    var cur = frames[lbIndex];
+    if (cur) lbStrip.scrollTo({ left: cur.offsetLeft - lbStrip.clientWidth / 2 + cur.offsetWidth / 2, behavior: "smooth" });
+  }
+  function renderStrip() {
+    lbStrip.innerHTML = lbList.map(function (f, n) {
+      return '<button class="lb-frame" data-i="' + n + '" aria-label="Foto ' + (n + 1) + ": " + esc(f.titolo) + '">' +
+        '<img src="' + thumb(f.file) + '" alt="" loading="lazy" decoding="async"></button>';
+    }).join("");
+  }
+  // Otturatore: le due tendine si aprono quando la foto compare
+  function shutter() {
+    lb.classList.remove("is-shooting");
+    void lb.offsetWidth; // riavvia l'animazione
+    lb.classList.add("is-shooting");
   }
   var lastFocus;
   function openLb(list, i) {
     if (!lb) buildLightbox();
     lastFocus = document.activeElement;
     lbList = list;
+    renderStrip();
     lb.hidden = false;
     document.body.classList.add("no-scroll");
+    shutter();
     show(i);
     lb.querySelector(".lb-close").focus();
   }
@@ -207,7 +238,21 @@
     filters.innerHTML = cats.map(function (c) {
       var n = c.id === "tutte" ? S.foto.length : S.foto.filter(function (f) { return f.categoria === c.id; }).length;
       return '<button class="chip" role="tab" data-cat="' + c.id + '">' + esc(c.nome) + "<sup>" + n + "</sup></button>";
-    }).join("");
+    }).join("") + '<span class="filter-index" aria-hidden="true"></span>';
+
+    // Indice della scala: si sposta sotto la categoria scelta
+    var index = filters.querySelector(".filter-index");
+    function moveIndex() {
+      var active = filters.querySelector(".chip.is-active");
+      if (!active) return;
+      var label = active.firstChild; // il testo, senza il numero
+      var r = document.createRange();
+      r.selectNodeContents(label);
+      var box = r.getBoundingClientRect(), fb = filters.getBoundingClientRect();
+      index.style.transform = "translateX(" + (box.left + box.width / 2 - fb.left + filters.scrollLeft) + "px)";
+    }
+    window.addEventListener("resize", moveIndex);
+    if (document.fonts) document.fonts.ready.then(moveIndex);
 
     function apply(cat) {
       if (!cats.some(function (c) { return c.id === cat; })) cat = "tutte";
@@ -215,7 +260,9 @@
         var on = b.getAttribute("data-cat") === cat;
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-selected", on);
+        if (on && b.scrollIntoView && filters.scrollWidth > filters.clientWidth) b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
       });
+      moveIndex();
       var list = cat === "tutte" ? S.foto : S.foto.filter(function (f) { return f.categoria === cat; });
       grid.classList.add("is-changing");
       setTimeout(function () {
@@ -237,7 +284,14 @@
     document.getElementById("about-text").innerHTML = S.chiSono.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     document.getElementById("gear").innerHTML = S.attrezzatura.map(function (g, i) {
       return '<div class="gear-card reveal" style="--d:' + i * 80 + 'ms"><h3>' + esc(g.gruppo) + "</h3><ul>" +
-        g.voci.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div>";
+        g.voci.map(function (v) {
+          if (typeof v === "string") v = { nome: v };
+          var img = v.img
+            ? '<span class="gear-thumb"><img src="assets/img/attrezzatura/' + esc(v.img) + '" alt="" loading="lazy" decoding="async"></span>'
+            : "";
+          return "<li>" + img + '<span class="gear-text"><span class="gear-name">' + esc(v.nome) + "</span>" +
+            (v.tipo ? '<span class="gear-type">' + esc(v.tipo) + "</span>" : "") + "</span></li>";
+        }).join("") + "</ul></div>";
     }).join("");
   }
 

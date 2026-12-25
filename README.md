@@ -1,6 +1,6 @@
 # giovanniviciphoto.it — sito demo
 
-Sito vetrina/portfolio per Giovanni Vici, fotografo freelance di aviazione.
+Sito vetrina/portfolio per Giovanni Vici, fotografo appassionato di aviazione e motori.
 Demo statica: si apre direttamente `index.html` nel browser (nessuna build).
 
 ## Pagine
@@ -18,7 +18,7 @@ stanno in `assets/js/data.js`, con la stessa struttura che dovrà fornire il CRM
 Foto: `assets/img/full/` (2400px, lightbox) e `assets/img/thumb/` (900px, griglie), in WebP, ricavate dagli originali.
 
 ## Da confermare col cliente (segnaposto)
-- Testi del chi sono, attrezzatura (scelta verosimile Canon, gli originali non hanno dati EXIF)
+- Il testo del chi sono e l'attrezzatura (con le foto in `assets/img/attrezzatura/`) sono del cliente (25/12)
 - Email `info@giovanniviciphoto.it` e link reali di Instagram, Facebook, YouTube
 - Categorie: le foto fornite sono solo di aviazione, quindi ho usato Elicotteri, Air show, Militare, Aviazione civile
   (le categorie del documento — Velivoli, Veicoli, Paesaggi, Macro — si aggiungono appena ci sono le foto)

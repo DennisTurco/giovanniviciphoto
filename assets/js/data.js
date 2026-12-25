@@ -36,20 +36,36 @@ window.SITE = {
     { file: "elicottero-aw109-atterraggio", titolo: "AW109 in atterraggio", categoria: "elicotteri", inEvidenza: true }
   ],
 
+  // Testi del cliente (25/12/2026), con ritocchi minimi di punteggiatura
   chiSonoBreve:
-    "Fotografo freelance specializzato in aviazione. Inseguo elicotteri, aerei di linea e pattuglie acrobatiche tra aeroporti, basi e air show, cercando l'istante in cui la meccanica diventa movimento.",
+    "Fotografo amatoriale, ma non solo: ho una forte passione per il mondo aeronautico e per quello dei motori. Scatto dal 2014 e condivido le mie foto sui social.",
 
   chiSono: [
-    "Mi chiamo Giovanni Vici e fotografo il mondo del volo. Ho iniziato a bordo pista con una reflex e un teleobiettivo preso in prestito, e da allora non ho più smesso di guardare il cielo.",
-    "Lavoro su air show, eventi aeronautici, basi elicotteristiche e spotting aeroportuale. Collaboro con organizzatori di eventi, operatori di volo, riviste di settore e privati che vogliono immagini curate dei propri velivoli.",
-    "Ogni scatto nasce da preparazione e pazienza: studio della luce, delle traiettorie e dei tempi di posa giusti per congelare il movimento senza fermare le pale. Il risultato è un'immagine che racconta il volo, non solo il mezzo."
+    "Fotografo amatoriale, ma non solo: ho anche una forte passione per il mondo aeronautico e per quello dei motori!",
+    "Tutto è nato nel 2014, quando ho iniziato a scattare qualche semplice foto durante un viaggio a Londra. In questi anni ho deciso di condividere i miei scatti con tutti, aprendo i miei profili social."
   ],
 
-  // Attrezzatura (aggiornabile dal CRM)
+  // Attrezzatura (aggiornabile dal CRM). "img" = file in assets/img/attrezzatura/
   attrezzatura: [
-    { gruppo: "Corpi macchina", voci: ["Canon EOS R5", "Canon EOS R7"] },
-    { gruppo: "Obiettivi", voci: ["Canon RF 100-500mm f/4.5-7.1 L IS USM", "Canon RF 24-105mm f/4 L IS USM", "Canon EF 70-200mm f/2.8 L IS III USM"] },
-    { gruppo: "Accessori", voci: ["Moltiplicatore RF 1.4x", "Monopiede Manfrotto", "Filtri polarizzatori circolari"] },
-    { gruppo: "Post-produzione", voci: ["Adobe Lightroom Classic", "Adobe Photoshop"] }
+    { gruppo: "Fotocamere", voci: [
+      { nome: "Canon EOS 6D", tipo: "Reflex", img: "fotocamera-reflex.avif" },
+      { nome: "GoPro", tipo: "Action cam", img: "action-camera.avif" },
+      { nome: "DJI Mini 3 Pro", tipo: "Drone", img: "drone-dji-mini-pro-3.avif" },
+      { nome: "iPhone 17", tipo: "Smartphone", img: "telefono-iphone-17.avif" }
+    ] },
+    { gruppo: "Obiettivi", voci: [
+      { nome: "Canon EF 28-135mm IS", tipo: "Zoom standard", img: "lente-per-reflex.avif" },
+      { nome: "Canon EF 100-400mm L IS", tipo: "Teleobiettivo", img: "lente-per-reflex2.avif" }
+    ] },
+    { gruppo: "Treppiedi", voci: [
+      { nome: "Treppiede professionale", tipo: "Pesante", img: "treppiede-professionale-pesante.avif" },
+      { nome: "Treppiede Hama", tipo: "Leggero", img: "treppiede-leggero-hama.avif" },
+      { nome: "Treppiede flessibile", tipo: "Leggero", img: "treppiede-leggero-flessibile.avif" }
+    ] },
+    { gruppo: "Accessori", voci: [
+      { nome: "Flash Cullmann", tipo: "Flash per reflex", img: "flash-per-reflex.avif" },
+      { nome: "Microfono RØDE", tipo: "Microfono per reflex", img: "microfono-per-reflex.avif" },
+      { nome: "iPad Air 13\"", tipo: "Tablet", img: "ipad-air-13.avif" }
+    ] }
   ]
 };
